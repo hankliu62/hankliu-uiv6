@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { Badge, BadgeProps } from 'antd';
-import cs from 'classnames';
 import appendDefaultProps from '../_util/appendDefaultProps';
 
 appendDefaultProps();
@@ -9,7 +8,7 @@ export { BadgeProps };
 
 function HlBadge(props: BadgeProps) {
   const { dot, children, count, ...rest } = props;
-  let { status, className } = props;
+  let { status } = props;
   
   return (
     <Badge {...rest} dot={dot} count={count} status={status}>

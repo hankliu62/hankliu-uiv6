@@ -247,7 +247,7 @@ const ChaptersProgress: ForwardRefRenderFunction<ChaptersProgressHandles, Chapte
   });
 
   const itemRef = useRef<HTMLDivElement>(null);
-  const rectRef = useRef<DOMRect>();
+  const rectRef = useRef<DOMRect | null>(null);
 
   function getProgress(x: number): ProgressGroup | undefined {
     const currentRect = rectRef.current;

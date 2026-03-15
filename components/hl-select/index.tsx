@@ -19,7 +19,7 @@ const InnerHlSelect = React.forwardRef<RefSelectProps, HlSelectProps>((props, re
   const { lockHeight, mode, className, ...rest } = props;
 
   const randomClass = useMemo(() => generateRandomClass(), []);
-  const observerRef = useRef<MutationObserver>();
+  const observerRef = useRef<MutationObserver | null>(null);
   useEffect(() => {
     if (!lockHeight || !mode) {
       return undefined;

@@ -7,9 +7,9 @@ import raf from 'rc-util/lib/raf';
  */
 export default function useRafDebounce(callback: () => void) {
   const executeRef = React.useRef(false);
-  const rafRef = React.useRef<number>();
+  const rafRef = React.useRef<number | null>(null);
 
-  const wrapperCallback = React.useCallback(callback, [callback]);
+  const wrapperCallback = React.useCallback(callback, []);
 
   return () => {
     if (executeRef.current) {

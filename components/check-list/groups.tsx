@@ -4,17 +4,14 @@ import type { CheckboxChangeEvent } from '../checkbox';
 import Checkbox from '../checkbox';
 import Collapse from '../collapse';
 import List, { isAllChecked } from './list';
-import { getLocale } from './locale';
 import type { CheckListGroupsProps, CheckListProps } from './interfaces';
-
-const { Panel } = Collapse;
 
 function stopPropagation(e: any) {
   e.stopPropagation();
 }
 
 function Groups(props: CheckListGroupsProps) {
-  const [showAll, setShowAll] = useState(false);
+  const [showAll] = useState(false);
   const toggleListSelectAll = (e: CheckboxChangeEvent, index: number) => {
     const { groups, value = [], onChange } = props;
     const { options } = groups[index];
@@ -54,27 +51,6 @@ function Groups(props: CheckListGroupsProps) {
     value[idx] = v;
     onChange(value);
   };
-  const renderShowMore = () => {
-    const toggleShowAll = () => {
-      setShowAll((prev) => !prev);
-    };
-    const { groups, max, locale = {} } = props;
-    if (!max || groups.length <= max) return null;
-    const _locale = getLocale();
-    let text: string;
-    if (showAll) {
-      text = locale.hideMore || _locale.hideMore;
-    } else {
-      text = locale.showMore || _locale.showMore;
-    }
-    return (
-      <div className="hlui-checklist-groups-more">
-        <span className="hlui-checklist-more-action" onClick={toggleShowAll}>
-          {text}
-        </span>
-      </div>
-    );
-  };
   const {
     max,
     value = [],
@@ -95,25 +71,26 @@ function Groups(props: CheckListGroupsProps) {
   } else {
     results = groups.slice(0, max);
   }
+  const collapseItems = results.length
+    ? results.map((group: any, idx: number) => ({
+        key: group.key,
+        label: renderTitle(group, idx),
+        children: (
+          <List
+            moreSelect={moreSelect}
+            moreSelectProps={moreSelectProps}
+            locale={locale}
+            disabled={disabled}
+            {...group}
+            value={value[idx] || []}
+            onChange={(v: any[]) => handleListChange(v, idx)}
+          />
+        ),
+      }))
+    : [];
+
   return (
-    <Collapse {...colProps} className={classNames} onChange={onCollapseChange}>
-      {results.length
-        ? results.map((group: any, idx: number) => (
-            <Panel header={renderTitle(group, idx)} key={group.key}>
-              <List
-                moreSelect={moreSelect}
-                moreSelectProps={moreSelectProps}
-                locale={locale}
-                disabled={disabled}
-                {...group}
-                value={value[idx] || []}
-                onChange={(v: any[]) => handleListChange(v, idx)}
-              />
-            </Panel>
-          ))
-        : null}
-      {renderShowMore()}
-    </Collapse>
+    <Collapse {...colProps} className={classNames} onChange={onCollapseChange} items={collapseItems} />
   );
 }
 

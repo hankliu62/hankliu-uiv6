@@ -1,7 +1,6 @@
 // @ts-nocheck
 import React, { useRef, useContext } from 'react';
 import arrayTreeFilter from 'array-tree-filter';
-import { findDOMNode } from 'react-dom';
 import { ConfigContext } from 'antd/lib/config-provider';
 import Checkbox from '../checkbox';
 import IconRightMin from '@hankliu/icons/lib/icons/RightOutlined';
@@ -60,7 +59,7 @@ export default function Menus({
   // 前缀
   const prefixCls = menuPrefixCls || `${antdCls}-cascader-menus`;
 
-  const menuItems = useRef<Record<number, any>>();
+  const menuItems = useRef<Record<number, HTMLElement>>({});
   const delayTimer = useRef<any>();
   const status = useRef<
     Record<
@@ -257,9 +256,8 @@ export default function Menus({
     // scroll into view
     const optionsLength = getShowOptions().length;
     for (let i = 0; i < optionsLength; i++) {
-      const itemComponent = menuItems.current?.[i];
-      if (itemComponent) {
-        const target: any = findDOMNode(itemComponent);
+      const target = menuItems.current?.[i];
+      if (target) {
         target.parentNode.scrollTop = target.offsetTop;
       }
     }
@@ -270,7 +268,7 @@ export default function Menus({
     return activeValue[menuIndex] === option[getFieldName('value')];
   }
 
-  const saveMenuItem = (index: number) => (node: React.ReactNode) => {
+  const saveMenuItem = (index: number) => (node: HTMLElement) => {
     if (!menuItems.current) {
       menuItems.current = {};
     }

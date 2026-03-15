@@ -24,7 +24,7 @@ export default function MenuDropSelect(props: any) {
   );
 
   return (
-    <Dropdown open={open} onOpenChange={handleVisibleChange} overlay={overlay} trigger={trigger}>
+    <Dropdown open={open} onOpenChange={handleVisibleChange} dropdownRender={() => overlay} trigger={trigger}>
       {children}
     </Dropdown>
   );

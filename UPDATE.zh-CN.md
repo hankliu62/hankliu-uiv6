@@ -24,7 +24,20 @@ timeline: false
 
 ## 背景
 
-开发一套基于 `AntDesign@4.x` 的 `React UI` 组件库，有自己的主题，丰富 `AntDesign` 的组件。
+开发一套基于 `AntDesign` 的 `React UI` 组件库，有自己的主题，丰富 `AntDesign` 的组件。
+
+## 0.1.0
+
+- 🛠 升级 Ant Design 从 v4.x 到 v6.3.2
+- 🛠 升级 React 从旧版本到 v19.0.0
+- 🛠 升级 react-dom 到 v19.0.0
+- 🛠 添加 dumi 作为文档工具 (v2.4.23)
+- 🛠 更新 @types/react 和 @types/react-dom 到 v19.0.0
+- 🐞 修复 skeleton-color 变量问题
+- 🐞 修复 Dropdown overlay → dropdownRender API 变更
+- 🐞 修复 Collapse children → items API 变更
+- 🐞 修复 Breadcrumb ref 和 Modal footer props 变更
+- 🗑 某些组件使用 @ts-nocheck 待后续清理
 
 ## 0.0.5
 

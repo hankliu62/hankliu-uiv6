@@ -10,7 +10,7 @@ export interface ISprite {
   }[];
 }
 
-function useWidth(ref: React.RefObject<HTMLDivElement>) {
+function useWidth(ref: React.RefObject<HTMLDivElement | null>) {
   const [width, setWidth] = useState<number | undefined>(undefined);
   useLayoutEffect(() => {
     if (ref.current) {
@@ -57,7 +57,7 @@ export default function CardSprite({ sprite }: CardSpriteProps) {
     width: 0,
     height: 0,
   });
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
   const containerWidth = useWidth(ref);
 
   useEffect(() => {

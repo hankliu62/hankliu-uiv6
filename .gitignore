@@ -23,6 +23,7 @@ yarn-error.log*
 .env.local
 .vscode
 .dumi
+dist-docs/
 
 .claude
 .opencode

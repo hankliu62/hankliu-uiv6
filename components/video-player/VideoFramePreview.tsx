@@ -42,7 +42,7 @@ function VideoFramePreview({
   previewFrameHeight,
   previewFrameGroup,
 }: VideoFramePreviewProps) {
-  const cacheImagesRef = useRef<CacheImages>();
+  const cacheImagesRef = useRef<CacheImages | null>(null);
   useEffect(() => {
     cacheImagesRef.current = new CacheImages();
   }, []);

@@ -15,7 +15,7 @@ const WatermarkContext = React.createContext<WatermarkContextProps>({
 export function usePanelRef(panelSelector?: string) {
   const watermark = React.useContext(WatermarkContext);
 
-  const panelEleRef = React.useRef<HTMLElement>();
+  const panelEleRef = React.useRef<HTMLElement | null>(null);
   
   const panelRef = React.useCallback((ele: HTMLElement | null) => {
     if (ele) {

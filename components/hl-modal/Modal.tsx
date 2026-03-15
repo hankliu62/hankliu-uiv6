@@ -191,6 +191,7 @@ function HlModal(props: HlModalProps) {
     okText,
     okType,
     cancelText,
+    cancelType,
     maskClosable,
     forceRender,
     okButtonProps,
@@ -268,6 +269,9 @@ function HlModal(props: HlModalProps) {
         footerExtraContent={footerExtraContent}
         onCancel={onCancel}
         onOk={onOk}
+        cancelText={cancelText}
+        cancelType={cancelType}
+        cancelButtonProps={cancelButtonProps}
       />
     );
   }

@@ -54,9 +54,9 @@ const SimpleMenuNodeList: ForwardRefRenderFunction<
 ) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useMemo(() => {
-    const refs: RefObject<SimpleMenuNodeHandles>[] = [];
+    const refs: RefObject<SimpleMenuNodeHandles | null>[] = [];
     group.forEach(() => {
-      refs.push(createRef<SimpleMenuNodeHandles>());
+      refs.push(createRef<SimpleMenuNodeHandles | null>());
     });
     return refs;
   }, [group]);

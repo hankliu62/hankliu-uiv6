@@ -75,7 +75,7 @@ export default function MenuInputSelect(props: MenuInputSelectProps) {
   const prefixCls = context?.getPrefixCls();
 
   // 选择器对象
-  const selectRef = useRef<any>();
+  const selectRef = useRef<any>(null);
 
   function handleSelectChange(val: any) {
     const { onChange, options } = props;

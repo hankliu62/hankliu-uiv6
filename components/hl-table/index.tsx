@@ -108,7 +108,8 @@ function HlTable<T extends object = any>({
 }
 
 export * from 'antd/lib/table';
-type HlTableType = typeof HlTable & typeof Table;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type HlTableType = any;
 
 const HlTableAssign: HlTableType = Object.assign(HlTable, {
   SELECTION_COLUMN: Table.SELECTION_COLUMN,

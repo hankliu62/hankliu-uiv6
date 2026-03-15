@@ -67,7 +67,7 @@ export { default as Comment } from './comment';
 export type { CommentProps } from './comment';
 export { default as ConfigProvider } from './config-provider';
 export { default as DatePicker } from './date-picker';
-export type { DatePickerProps } from './date-picker';
+export type { HlDatePickerProps, HlRangePickerProps } from './date-picker';
 export { default as Descriptions } from './descriptions';
 export type { DescriptionsProps } from './descriptions';
 export { default as Divider } from './divider';

@@ -1,6 +1,6 @@
 // @ts-nocheck
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import type { HlModalProps } from './Modal';
 import HlModal from './Modal';
 
@@ -10,8 +10,9 @@ type ShowHlModalProps = HlModalProps & { content?: React.ReactNode };
 
 // 简化的 show 方法 - antd 6 中 destroyFns API 已移除
 export default function show(config: ShowHlModalProps) {
-  const container = document.createDocumentFragment();
+  const container = document.createElement('div');
   let currentConfig: HlModalProps;
+  let root: ReturnType<typeof createRoot>;
 
   function render({
     closable = false,
@@ -28,18 +29,28 @@ export default function show(config: ShowHlModalProps) {
     } else {
       finalFooter = footer === undefined ? null : footer;
     }
+    
+    if (!root) {
+      root = createRoot(container);
+    }
+    
     setTimeout(() => {
-      ReactDOM.render(
+      root.render(
         <HlModal closable={closable} open={open} footer={finalFooter} {...props}>
           {content || children}
         </HlModal>,
-        container,
       );
     });
   }
 
   function destroy(...args: any[]) {
-    ReactDOM.unmountComponentAtNode(container);
+    if (root) {
+      root.unmount();
+      root = undefined;
+    }
+    if (container.parentNode) {
+      container.parentNode.removeChild(container);
+    }
   }
 
   function update(configUpdate: ConfigUpdate) {

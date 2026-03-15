@@ -19,7 +19,7 @@ const HlTreeSelect = React.forwardRef<RefSelectProps, HlTreeSelectProps>((props,
   const { lockHeight, className, multiple, treeCheckable, ...rest } = props;
 
   const randomClass = useMemo(() => generateRandomClass(), []);
-  const observerRef = useRef<MutationObserver>();
+  const observerRef = useRef<MutationObserver | null>(null);
 
   useEffect(() => {
     if (!multiple && !treeCheckable) {
