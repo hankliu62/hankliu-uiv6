@@ -76,7 +76,7 @@
     "@stackblitz/sdk": "~1.8.2",
     "@types/file-saver": "^2.0.7",
     "@types/lodash": "^4.17.0",
-    "@types/node": "^20.12.7",
+    "@types/node": "^25.5.0",
     "@types/qs": "^6.9.7",
     "@types/react": "^19.0.0",
     "@types/react-color": "^3.0.12",
