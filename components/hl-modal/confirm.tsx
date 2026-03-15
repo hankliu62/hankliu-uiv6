@@ -1,0 +1,86 @@
+import React from 'react';
+
+import { Modal } from 'antd';
+import type { ModalFuncProps } from 'antd/es/modal';
+import DeleteOutlined from '@hankliu/icons/DeleteOutlined';
+import ErrorSvg from './icon/error';
+import InfoSvg from './icon/info';
+import SuccessSvg from './icon/success';
+import WarningSvg from './icon/warning';
+
+// antd 6 中 Modal.confirm 等已改为函数式
+const confirm = (config: ModalFuncProps) => Modal.confirm(config);
+
+export function withWarn(props: ModalFuncProps): ModalFuncProps {
+  return {
+    centered: true,
+    icon: <WarningSvg />,
+    okCancel: false,
+    ...props,
+    type: 'warning',
+  };
+}
+
+export function withInfo(props: ModalFuncProps): ModalFuncProps {
+  return {
+    centered: true,
+    icon: <InfoSvg />,
+    okCancel: false,
+    ...props,
+    type: 'info',
+  };
+}
+
+export function withSuccess(props: ModalFuncProps): ModalFuncProps {
+  return {
+    centered: true,
+    icon: <SuccessSvg />,
+    okCancel: false,
+    ...props,
+    type: 'success',
+  };
+}
+
+export function withError(props: ModalFuncProps): ModalFuncProps {
+  return {
+    centered: true,
+    icon: <ErrorSvg />,
+    okCancel: false,
+    ...props,
+    type: 'error',
+  };
+}
+
+export function withDelete(props: ModalFuncProps): ModalFuncProps {
+  return {
+    centered: true,
+    icon: <DeleteOutlined style={{ color: 'var(--color-danger)' }} />,
+    okCancel: true,
+    okButtonProps: {
+      danger: true,
+    },
+    ...props,
+    type: 'confirm',
+  };
+}
+
+export function withConfirm(props: ModalFuncProps): ModalFuncProps {
+  return {
+    centered: true,
+    icon: <WarningSvg />,
+    okCancel: true,
+    ...props,
+    type: 'confirm',
+  };
+}
+export function withAlert(props: ModalFuncProps): ModalFuncProps {
+  return {
+    centered: true,
+    icon: null,
+    okCancel: false,
+    ...props,
+    type: 'confirm',
+  };
+}
+
+export default confirm;

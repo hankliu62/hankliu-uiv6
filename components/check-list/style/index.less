@@ -1,0 +1,221 @@
+@import '../../style/themes/variable';
+@import '../../style/mixins/clearfix.less';
+
+// checklist
+.@{ant-prefix}-checklist {
+  &-list-item {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 8px;
+    &:first-child {
+      margin-top: 0;
+    }
+    &-item-title {
+      flex: 1;
+      .@{ant-prefix}-checkbox-wrapper {
+        position: relative;
+        display: block;
+        padding-left: 16px;
+        .@{ant-prefix}-checkbox {
+          position: absolute;
+          top: 3px;
+          left: 0;
+        }
+        .@{ant-prefix}-checkbox + span {
+          display: block;
+        }
+      }
+    }
+    &-item-subtitle {
+      color: @color-text-light;
+      font-size: 12px;
+      line-height: 23px;
+    }
+  }
+  &-more {
+    margin-top: 8px;
+  }
+  &-more-action {
+    color: @color-text-light;
+    cursor: pointer;
+    &:hover {
+      color: @primary-color;
+    }
+  }
+}
+
+// end
+
+.@{ant-prefix}-head-subtitle {
+  position: absolute;
+  top: 0px;
+  right: 20px;
+  bottom: 0;
+  height: 1em;
+  margin: auto;
+  color: @color-text-light;
+  font-size: 12px;
+  line-height: 1;
+}
+.@{ant-prefix}-checklist-group,
+.@{ant-prefix}-checklist-groups {
+  .check-list {
+    padding-left: 18px;
+  }
+}
+.check-list-group.@{ant-prefix}-collapse > .@{ant-prefix}-collapse-item,
+.check-list-groups.@{ant-prefix}-collapse > .@{ant-prefix}-collapse-item {
+  padding-bottom: 0;
+  border: none;
+  .@{ant-prefix}-collapse-content > .@{ant-prefix}-collapse-content-box {
+    padding-top: 8px;
+  }
+  & > .@{ant-prefix}-collapse-header {
+    padding-top: 0;
+    .@{ant-prefix}-collapse-arrow {
+      top: 5px;
+    }
+  }
+}
+.@{ant-prefix}-more-action {
+  color: @color-text-light;
+  cursor: pointer;
+  &:hover {
+    color: @primary-color;
+  }
+}
+
+.@{ant-prefix}-checklist-groups.hlui-collapse,
+.hlui-checklist-group.hlui-collapse {
+  background-color: transparent;
+  border: none;
+  & > .hlui-collapse-item > .hlui-collapse-header {
+    padding: 2px 12px 2px 0;
+  }
+  .hlui-collapse-content > .hlui-collapse-content-box {
+    padding: 6px 34px;
+  }
+  .hlui-collapse-item {
+    margin: 6px 0;
+    padding-bottom: 0;
+  }
+  .hlui-collapse-item,
+  .hlui-collapse-header,
+  .hlui-collapse-content {
+    border: none;
+  }
+}
+.hlui-checklist-groups-more {
+  padding: 8px;
+}
+
+//end
+.@{ant-prefix}-checklist-rows {
+  position: relative;
+  // z-index: 99;
+  &.scrolled {
+    padding: 0 24px;
+    .scroll-left,
+    .scroll-right {
+      display: flex;
+    }
+  }
+  .rows-scroll {
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-left,
+  .scroll-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 9;
+    display: none;
+    // display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    font-size: 16px;
+    cursor: pointer;
+    &:hover {
+      color: @primary-color;
+    }
+  }
+  .scroll-left {
+    left: 0;
+    // background: linear-gradient(to right, #FFFFFF 50px, rgba(255, 255, 255, 0) 100%);
+  }
+  .scroll-right {
+    right: 0;
+    // background: linear-gradient(to left, #FFFFFF 50px, rgba(255, 255, 255, 0) 100%);
+  }
+  .rows-inner {
+    display: inline-block;
+    white-space: nowrap;
+    transform: translate3d(0, 0, 0);
+    transition: all 400ms;
+  }
+  .row-item {
+    position: relative;
+    display: inline-block;
+    padding: 8px;
+    padding-right: 30px;
+    white-space: nowrap;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    .anticon-icon-expand {
+      position: absolute;
+      top: 0;
+      right: 8px;
+      bottom: 0;
+      width: 1em;
+      height: 1em;
+      margin: auto;
+      transform: rotateZ(0deg);
+      transition: all 400ms;
+    }
+    &.active {
+      background-color: @color-bg;
+      .anticon-icon-expand {
+        transform: rotateZ(180deg);
+      }
+    }
+  }
+
+  .@{ant-prefix}-checklist-drop {
+    position: absolute;
+    right: 0;
+    left: 0;
+    display: none;
+  }
+  .@{ant-prefix}-checklist-rows-sub {
+    // position: ;
+    margin-top: 0;
+  }
+  &:hover {
+    .@{ant-prefix}-checklist-drop {
+      display: block;
+    }
+  }
+}
+
+.@{ant-prefix}-checklist-rows-sub {
+  .clearfix();
+  // position: absolute;
+  // left: 0;
+  // right: 0;
+  margin-top: -4px;
+  padding: 8px 0;
+  background-color: @color-bg;
+  border-radius: 4px;
+  &.no-tlr {
+    border-top-left-radius: 0;
+  }
+  &.no-trr {
+    border-top-right-radius: 0;
+  }
+  .sub-item {
+    float: left;
+    padding: 4px 8px;
+  }
+}

@@ -1,0 +1,110 @@
+// 加载 antd 的 button 是为了给一些依赖 antd button 的组件 如 modal 提供支持
+@import '../../style/themes/variable';
+
+.@{ant-prefix}-image-cropper {
+  .avatar-preview {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    height: 100%;
+
+    .avatar-item {
+      margin-bottom: 40px;
+      color: @color-text-dark;
+      font-size: @font-size-sm;
+      text-align: center;
+      &:last-child {
+        margin-bottom: 0;
+      }
+      .item-preview {
+        display: inline-block;
+        margin-bottom: 10px;
+        border: solid 1px @color-border;
+        border-radius: 50%;
+      }
+    }
+  }
+  .cropper-preview {
+    .preview-title {
+      margin-bottom: 16px;
+      color: @color-text-light;
+      text-align: center;
+    }
+    .item-preview {
+      // display: inline-block;
+      margin: auto;
+      border: 1px solid @color-border;
+      border-radius: @border-radius;
+    }
+  }
+  .cropper-ratio-controls {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    text-align: center;
+  }
+  .item-preview {
+    overflow: hidden;
+  }
+  .gif-preview {
+    height: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+}
+.@{ant-prefix}-image-cropper-header {
+  padding: 20px 48px 0;
+  color: @color-text-dark;
+  font-weight: @font-weight-bold;
+  font-size: 20px;
+  line-height: @line-height;
+}
+.@{ant-prefix}-image-cropper-content {
+  display: flex;
+  padding: 24px 48px 36px;
+  .@{ant-prefix}-cropper-wrap-box {
+    margin-right: 48px;
+    border: 1px solid @color-border;
+    .cropper-view-box {
+      outline: 1px solid @color-primary;
+      outline-color: @color-primary;
+    }
+    .cropper-line {
+      background-color: transparent;
+    }
+    .cropper-point {
+      background-color: @color-white;
+      opacity: 1;
+    }
+  }
+}
+.@{ant-prefix}-cropper-preview {
+  position: relative;
+  flex: 1;
+}
+.@{ant-prefix}-image-cropper-footer {
+  display: flex;
+  align-items: center;
+  padding: 20px 48px;
+  border-top: solid 1px @color-border;
+}
+.@{ant-prefix}-image-cropper-tips-wrap {
+  display: flex;
+  flex: 1;
+  color: @color-text-light;
+  font-size: @font-size-base;
+  > i {
+    font-size: 18px;
+  }
+}
+.@{ant-prefix}-image-cropper-tips {
+  flex: 1;
+  margin-left: 8px;
+}
+.@{ant-prefix}-image-cropper-btn {
+  & > * {
+    margin-left: 32px;
+  }
+}

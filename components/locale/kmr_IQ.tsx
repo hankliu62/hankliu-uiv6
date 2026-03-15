@@ -1,0 +1,3 @@
+import localeValues from 'antd/es/locale/kmr_IQ';
+
+export default localeValues;
